@@ -48,7 +48,7 @@ const COMMON_FILES: ReadonlyArray<readonly [string, string]> = [
 ];
 
 const LIBRARY_EXTRA_FILES: ReadonlyArray<readonly [string, string]> = [
-  ["tests-index.spec.ts.hbs", "tests/index.spec.ts"],
+  ["src-index.spec.ts.hbs", "src/index.spec.ts"],
 ];
 
 const LIBRARY_EFFECT_EXTRA_FILES: ReadonlyArray<readonly [string, string]> = [
@@ -104,10 +104,7 @@ function libraryBaseFiles(
 }
 
 function fileListFor(
-  answers: Pick<
-    ScaffoldShape,
-    "type" | "libraryKind" | "engine" | "useEffect"
-  >,
+  answers: Pick<ScaffoldShape, "type" | "libraryKind" | "engine" | "useEffect">,
 ): ReadonlyArray<readonly [string, string]> {
   if (answers.type === "app") return COMMON_FILES;
   const baseFiles = libraryBaseFiles(answers);

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "@effect/vitest";
 import { Effect } from "effect";
-import { greet } from "../src/index.ts";
+import { greet } from "./index.ts";
 
-describe("{{ packageName }}", () => {
+describe("modules", () => {
   it.effect("greet returns a hello message", () =>
     Effect.gen(function* () {
       const result = yield* greet("world");

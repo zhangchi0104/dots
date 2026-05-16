@@ -76,6 +76,12 @@ const LIBRARY_TSCONFIG_TEMPLATES = [
   "turbo/generators/scaffold/templates/library/database/sqlite/plain/tsconfig.json.hbs",
 ] as const;
 
+const LIBRARY_VITEST_CONFIG_TEMPLATES = [
+  "turbo/generators/scaffold/templates/library/blank/effect/vitest.config.ts.hbs",
+  "turbo/generators/scaffold/templates/library/database/postgresql/effect/vitest.config.ts.hbs",
+  "turbo/generators/scaffold/templates/library/database/sqlite/effect/vitest.config.ts.hbs",
+] as const;
+
 describe("scaffold generator", () => {
   it("prompts for type, libraryKind (library only), engine (db only), framework (app only), useEffect, and metadata", () => {
     const prompts = getScaffoldPrompts("/repo");
@@ -254,6 +260,12 @@ describe("scaffold generator", () => {
       );
     }
 
+    for (const template of LIBRARY_VITEST_CONFIG_TEMPLATES) {
+      const source = readFileSync(template, "utf8");
+      expect(source).toContain('"src/**/*.spec.ts"');
+      expect(source).toContain('"tests/**/*.spec.ts"');
+    }
+
     const plain = buildScaffoldActions({
       type: "library",
       libraryKind: "blank",
@@ -261,6 +273,24 @@ describe("scaffold generator", () => {
     });
     expect(actionPaths(plain)).not.toContain(
       "{{ turbo.paths.root }}/{{ packagePath }}/vitest.config.ts",
+    );
+  });
+
+  it("scaffolds library tests beside their source files", () => {
+    const actions = buildScaffoldActions({
+      type: "library",
+      libraryKind: "blank",
+      useEffect: true,
+    });
+
+    expect(actionPaths(actions)).toContain(
+      "{{ turbo.paths.root }}/{{ packagePath }}/src/index.spec.ts",
+    );
+    expect(actionPaths(actions)).not.toContain(
+      "{{ turbo.paths.root }}/{{ packagePath }}/tests/index.spec.ts",
+    );
+    expect(templateFiles(actions)).toContain(
+      "scaffold/templates/library/blank/effect/src-index.spec.ts.hbs",
     );
   });
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "@effect/vitest";
 import { Effect } from "effect";
-import { Database, getUserById, layer } from "../src/index.ts";
+import { Database, getUserById, layer } from "./index.ts";
 
 describe("{{ packageName }}", () => {
   it.effect("getUserById returns undefined for missing user", () =>
